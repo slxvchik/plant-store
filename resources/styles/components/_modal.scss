@@ -3,7 +3,7 @@
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: 9999;
     display: flex;
     justify-content: center;
     overflow-y: auto;
@@ -26,6 +26,10 @@
 
         &:focus {
             outline: none;
+        }
+
+        .dark & {
+            background-color: var(--color-bg-night);
         }
     }
 

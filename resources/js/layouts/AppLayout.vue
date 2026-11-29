@@ -9,7 +9,7 @@
         <PublicFooter />
         <MobileNavigation />
         <NotificationList />
-        <Modal v-if="!user">
+        <Modal v-if="!user" v-model:open="modalWarningOpen">
             <p>
                 Внимание! Сайт работает в тестовом (демонстрационном) режиме.
                 Вся представленная информация, включая изображения и цены, носит исключительно ознакомительный характер и ни при каких условиях не является публичной офертой,
@@ -22,7 +22,7 @@
 
 <script lang="ts" setup>
 import { usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import Modal from '@/components/Modal.vue';
 import NotificationList from '@/components/notification/NotificationList.vue';
 import MobileNavigation from '@/components/public/MobileNavigation.vue';
@@ -31,6 +31,7 @@ import PublicHeader from '@/components/public/PublicHeader.vue';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const modalWarningOpen = ref(true);
 </script>
 
 <style lang="scss" scoped>
