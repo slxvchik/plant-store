@@ -97,6 +97,16 @@ return [
             'retry_after' => 60,
         ],
 
+        'from' => [
+            'address' => env('MAIL_FROM_ADDRESS'),
+            'name' => env('MAIL_FROM_NAME'),
+        ],
+
+        'reply_to' => [
+            'address' => env('MAIL_REPLY_TO'),
+            'name' => env('MAIL_REPLY_TO_NAME'),
+        ],
+
     ],
 
     /*

@@ -2,11 +2,15 @@
 
 namespace App\Domain\UserRequest;
 
+use App\Application\UserRequest\SaveFormRequest\CallbackEvent;
+use App\Domain\Shared\Event\Eventable;
 use App\Domain\Shared\Uuid\Uuid;
 use App\Domain\Shared\Uuid\UuidGeneratorInterface;
 
 class UserRequestModel
 {
+    use Eventable;
+
     public private(set) Uuid $id;
 
     public private(set) ?string $formName;
@@ -41,6 +45,10 @@ class UserRequestModel
         $uuid = $uuidGenerator->generate();
         $id = new Uuid($uuid);
 
-        return new self($id, $formName, $FIO, $email, $phone, $comment);
+        $model = new self($id, $formName, $FIO, $email, $phone, $comment);
+
+        $model->recordEvent(new CallbackEvent($model));
+
+        return $model;
     }
 }
