@@ -10,7 +10,7 @@ class EventDispatcherImpl implements EventDispatcherInterface
     private array $listeners = [];
 
     #[Override]
-    public function listen(string $eventClass, callable $listener): void
+    public function listen(string $eventClass, string $listener): void
     {
         $this->listeners[$eventClass][] = $listener;
     }
