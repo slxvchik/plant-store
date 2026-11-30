@@ -55,7 +55,7 @@ class NewsRepositoryImpl implements NewsRepository
 
         return PaginationAdapter::toDomainPage(
             paginator: $paginator,
-            mapper: fn (News $news): News => $news->toDomain(),
+            mapper: fn (News $news): NewsModel => $news->toDomain(),
         );
     }
 

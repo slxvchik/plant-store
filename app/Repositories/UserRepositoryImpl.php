@@ -58,7 +58,7 @@ class UserRepositoryImpl implements UserRepository
 
         return PaginationAdapter::toDomainPage(
             paginator: $paginator,
-            mapper: fn (User $user): User => $user->toDomain(),
+            mapper: fn (User $user): UserModel => $user->toDomain(),
         );
     }
 
