@@ -137,10 +137,6 @@ const navigation = <NavItem[]>[
         label: 'Каталог',
         href: '/catalog',
     },
-    {
-        label: 'О питомнике',
-        href: '/#mission',
-    },
     { label: 'Контакты', href: '/contacts' },
 ];
 const user = computed(() => page.props.auth.user);

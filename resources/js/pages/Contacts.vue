@@ -134,29 +134,41 @@
                                 <Input
                                     id="contact-name"
                                     v-model="form.fio"
-                                    :error="clientErrors.fio || form.errors.fio"
+                                    :error="form.errors.fio"
+                                    @update:model-value="
+                                        formValidator.validateField(
+                                            'fio',
+                                            form.fio,
+                                        )
+                                    "
                                     autocomplete="name"
                                     label="Ваше имя *"
                                     variant="floating"
+                                    required
                                 />
                                 <div class="contacts__field-row">
                                     <Input
                                         id="contact-phone"
                                         v-model="form.phone"
                                         :error="
-                                            clientErrors.phone ||
                                             form.errors.phone
+                                        "
+                                        @update:model-value="
+                                            formValidator.validateField(
+                                                'phone',
+                                                form.phone,
+                                            )
                                         "
                                         autocomplete="tel"
                                         label="Телефон *"
                                         type="tel"
                                         variant="floating"
+                                        required
                                     />
                                     <Input
                                         id="contact-email"
                                         v-model="form.email"
                                         :error="
-                                            clientErrors.email ||
                                             form.errors.email
                                         "
                                         autocomplete="email"
@@ -169,10 +181,9 @@
                                     id="contact-message"
                                     v-model="form.comment"
                                     :error="
-                                        clientErrors.comment ||
                                         form.errors.comment
                                     "
-                                    label="Ваш вопрос *"
+                                    label="Ваш вопрос"
                                     variant="floating"
                                 />
                             </div>
@@ -221,47 +232,42 @@
 
 <script lang="ts" setup>
 import { Link, useForm } from '@inertiajs/vue3';
-import { reactive, ref } from 'vue';
+import { ref } from 'vue';
 import Button from '@/components/Button.vue';
 import Container from '@/components/Container.vue';
 import Icon from '@/components/icons/Icon.vue';
 import Input from '@/components/Input.vue';
 import Reveal from '@/components/Reveal.vue';
 import Textarea from '@/components/Textarea.vue';
+import { useFormValidator } from '@/composables/useFormValidator.ts';
 import AppLayout from '@/layouts/AppLayout.vue';
+import type { UserRequest } from '@/types';
+import { validate } from '@/utils/validator.ts';
 
 defineOptions({ layout: AppLayout });
-const form = useForm({ fio: '', phone: '', email: '', comment: '' });
-const clientErrors = reactive<Record<string, string>>({});
+type CallbackForm = Omit<UserRequest, 'id'>;
+const form = useForm<CallbackForm>({
+    fio: null,
+    email: null,
+    phone: null,
+    comment: null,
+});
 const submitted = ref(false);
-
-const validate = (): boolean => {
-    Object.keys(clientErrors).forEach((key) => delete clientErrors[key]);
-
-    if (form.fio.trim().length < 2) {
-        clientErrors.fio = 'Укажите имя — минимум 2 символа.';
+const validator = (field: keyof CallbackForm, value: any): string | null => {
+    switch (field) {
+        case 'phone':
+            return validate(value, 'required|phone');
+        case 'fio':
+            return validate(value, 'required');
+        default:
+            return null;
     }
-
-    if (form.phone.replace(/\D/g, '').length < 10) {
-        clientErrors.phone = 'Введите телефон с кодом города или оператора.';
-    }
-
-    if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) {
-        clientErrors.email = 'Проверьте адрес электронной почты.';
-    }
-
-    if (form.comment.trim().length < 10) {
-        clientErrors.comment =
-            'Опишите вопрос чуть подробнее — минимум 10 символов.';
-    }
-
-    return Object.keys(clientErrors).length === 0;
 };
-
+const formValidator = useFormValidator(validator, form);
 const submitForm = (): void => {
     submitted.value = false;
 
-    if (!validate()) {
+    if (!formValidator.validateForm()) {
         return;
     }
 

@@ -52,21 +52,6 @@
                             <div class="callback__row">
                                 <Input
                                     variant="floating"
-                                    id="callback-email"
-                                    v-model="callbackForm.email"
-                                    :error="callbackForm.errors.email"
-                                    autocomplete="email"
-                                    label="Почта"
-                                    type="email"
-                                    @update:model-value="
-                                        formValidator.validateField(
-                                            'email',
-                                            callbackForm.email,
-                                        )
-                                    "
-                                />
-                                <Input
-                                    variant="floating"
                                     id="callback-phone"
                                     v-model="callbackForm.phone"
                                     :error="callbackForm.errors.phone"
@@ -77,6 +62,21 @@
                                         formValidator.validateField(
                                             'phone',
                                             callbackForm.phone,
+                                        )
+                                    "
+                                />
+                                <Input
+                                    variant="floating"
+                                    id="callback-email"
+                                    v-model="callbackForm.email"
+                                    :error="callbackForm.errors.email"
+                                    autocomplete="email"
+                                    label="Почта"
+                                    type="email"
+                                    @update:model-value="
+                                        formValidator.validateField(
+                                            'email',
+                                            callbackForm.email,
                                         )
                                     "
                                 />
@@ -139,7 +139,12 @@ import type { UserRequest } from '@/types/user-request.ts';
 import { validate } from '@/utils/validator.ts';
 
 type CallbackForm = Omit<UserRequest, 'id'>;
-const callbackForm = useForm<CallbackForm>();
+const callbackForm = useForm<CallbackForm>({
+    fio: null,
+    email: null,
+    phone: null,
+    comment: null,
+});
 const submitted = ref(false);
 const validator = (field: keyof CallbackForm, value: any): string | null => {
     switch (field) {
